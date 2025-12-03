@@ -41,7 +41,7 @@ $recent_activity = get_user_recent_activity($conn, $user_id);
 </head>
 <body>
     <?php include __DIR__ . '/includes/skip_link.php'; ?>
-    <div class="dashboard-container" id="main-content">
+    <div class="dashboard-container">
         <header>
             <h1>Welcome, <?php echo htmlspecialchars($user['fullname']); ?></h1>
             <nav>
@@ -53,7 +53,7 @@ $recent_activity = get_user_recent_activity($conn, $user_id);
                 </ul>
             </nav>
         </header>
-        <main>
+        <main id="main-content" tabindex="-1">
             <section class="stats">
                 <h2>Your Statistics</h2>
                 <div class="stat-item">

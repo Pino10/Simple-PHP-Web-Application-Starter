@@ -14,9 +14,10 @@
     --success-bg: #ecfdf5;
     --success-hover: #059669;
 
-    --error-color: #ef4444;
+    --error-color: #b91c1c;
     --error-bg: #fef2f2;
     --error-hover: #dc2626;
+
 
     --warning-color: #f59e0b;
     --warning-bg: #fffbeb;
@@ -106,6 +107,16 @@
     --gradient-secondary: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
 }
 
+/* Improve contrast for the theme toggle in dark mode (WCAG AA) */
+[data-theme="dark"] .theme-btn {
+    /* Pa11y recommended: #6d7783 provides better contrast for the toggle */
+    color: #6d7783;
+}
+
+[data-theme="dark"] .theme-btn:hover {
+    color: var(--text-primary);
+}
+
 /* ===== HIGH CONTRAST THEME ===== */
 [data-theme="high-contrast"] {
     --primary-color: #0000ff;
@@ -175,6 +186,18 @@ body {
     min-height: 100vh;
     padding: 20px;
     transition: background var(--transition-slow), color var(--transition-base);
+}
+
+/* Ensure readable content areas on top of background gradients */
+.container,
+.tasks-container,
+.projects-container,
+.dashboard-container {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
 }
 
 /* ===== SKIP LINK (Accessibility) ===== */
@@ -261,7 +284,8 @@ body {
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-secondary);
+    /* Use a neutral mid-gray that provides sufficient contrast across themes */
+    color: #6d7783;
     transition: all var(--transition-base);
     min-width: auto;
     width: auto;

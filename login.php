@@ -47,23 +47,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <?php include __DIR__ . '/includes/skip_link.php'; ?>
-    <div class="container" id="main-content">
+    <main class="container" id="main-content" tabindex="-1">
         <h1>Login to <?php echo APP_NAME; ?></h1>
-        <?php if ($error) echo "<p class='error'>$error</p>"; ?>
+        <?php if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>"; ?>
         <form method="POST" action="">
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <div class="form-group">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required aria-required="true">
             </div>
             <div class="form-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" required aria-required="true">
             </div>
             <button type="submit">Login</button>
         </form>
         <p>Don't have an account? <a href="signup.php">Sign up</a></p>
         <p><a href="reset-password.php">Forgot password?</a></p>
-    </div>
+    </main>
 </body>
 </html>

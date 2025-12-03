@@ -59,21 +59,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <?php include __DIR__ . '/includes/skip_link.php'; ?>
-    <div class="container" id="main-content">
+    <main class="container" id="main-content" tabindex="-1">
         <h1>Your Profile</h1>
         <?php
-        if ($error) echo "<p class='error'>$error</p>";
-        if ($success) echo "<p class='success'>$success</p>";
+        if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>";
+        if ($success) echo "<p class='success' role='status' aria-live='polite'>" . htmlspecialchars($success) . "</p>";
         ?>
         <form method="POST" action="">
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <div class="form-group">
                 <label for="fullname">Full Name:</label>
-                <input type="text" id="fullname" name="fullname" value="<?php echo htmlspecialchars($user['fullname']); ?>" required>
+                <input type="text" id="fullname" name="fullname" value="<?php echo htmlspecialchars($user['fullname']); ?>" required aria-required="true">
             </div>
             <div class="form-group">
                 <label for="email">Email:</label>
-                <input type="email" id="email" value="<?php echo htmlspecialchars($user['email']); ?>" disabled>
+                <input type="email" id="email" value="<?php echo htmlspecialchars($user['email']); ?>" disabled aria-disabled="true">
             </div>
             <div class="form-group">
                 <label for="phone">Phone:</label>
@@ -87,6 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </form>
         <p><a href="dashboard.php">Back to Dashboard</a></p>
         <p><a href="change-password.php">Change Password</a></p>
-    </div>
+    </main>
 </body>
 </html>

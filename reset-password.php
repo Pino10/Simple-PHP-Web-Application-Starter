@@ -89,11 +89,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 <body>
     <?php include __DIR__ . '/includes/skip_link.php'; ?>
-    <div class="container" id="main-content">
+    <main class="container" id="main-content" tabindex="-1">
         <h1>Reset Password</h1>
         <?php
-        if ($error) echo "<p class='error'>$error</p>";
-        if ($success) echo "<p class='success'>$success</p>";
+        if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>";
+        if ($success) echo "<p class='success' role='status' aria-live='polite'>" . htmlspecialchars($success) . "</p>";
 
         if (!isset($_GET['token'])) {
         ?>
@@ -101,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <div class="form-group">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required aria-required="true">
             </div>
             <button type="submit">Request Password Reset</button>
         </form>
@@ -113,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="hidden" name="token" value="<?php echo htmlspecialchars($_GET['token']); ?>">
             <div class="form-group">
                 <label for="new_password">New Password:</label>
-                <input type="password" id="new_password" name="new_password" required>
+                <input type="password" id="new_password" name="new_password" required aria-required="true">
             </div>
             <button type="submit">Reset Password</button>
         </form>
@@ -121,6 +121,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         ?>
         <p><a href="login.php">Back to Login</a></p>
-    </div>
+    </main>
 </body>
 </html>

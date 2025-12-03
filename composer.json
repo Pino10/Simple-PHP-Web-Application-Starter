@@ -1,0 +1,24 @@
+{
+    "name": "pino10/simple-php-web-app",
+    "description": "Simple PHP web app starter - tests",
+    "type": "project",
+    "require": {
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10",
+        "pestphp/pest": "^2"
+    },
+    "autoload": {
+        "files": [
+            "includes/functions.php"
+        ]
+    },
+    "scripts": {
+        "test": "vendor\\bin\\phpunit --testdox"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

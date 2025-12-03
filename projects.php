@@ -169,12 +169,12 @@ if (isset($_GET['edit'])) {
 </head>
 <body>
     <?php include __DIR__ . '/includes/skip_link.php'; ?>
-    <div class="projects-container" id="main-content">
+    <main class="projects-container" id="main-content" tabindex="-1">
         <h1>Projects</h1>
 
         <?php
-        if ($error) echo "<p class='error'>$error</p>";
-        if ($success) echo "<p class='success'>$success</p>";
+        if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>";
+        if ($success) echo "<p class='success' role='status' aria-live='polite'>" . htmlspecialchars($success) . "</p>";
         ?>
 
         <!-- Create/Edit Form -->
@@ -189,7 +189,7 @@ if (isset($_GET['edit'])) {
 
                 <div class="form-group">
                     <label for="name">Project Name:</label>
-                    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($editing_project['name'] ?? ''); ?>" required>
+                    <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($editing_project['name'] ?? ''); ?>" required aria-required="true">
                 </div>
 
                 <div class="form-group">
