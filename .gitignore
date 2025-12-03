@@ -1,6 +1,7 @@
 logs/*.log
-.idea/dataSources.xml
-.idea/modules.xml
-.idea/php.xml
-.idea/Simple-PHP-Web-Application-Starter.iml
-.idea/vcs.xml
+.idea/*
+vendor/
+.phpunit.result.cache
+logs/activity.log
+logs/activity.log
+logs/error.log
