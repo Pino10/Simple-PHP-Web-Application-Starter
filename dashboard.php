@@ -37,20 +37,23 @@ $recent_activity = get_user_recent_activity($conn, $user_id);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
     <div class="dashboard-container">
         <header>
             <h1>Welcome, <?php echo htmlspecialchars($user['fullname']); ?></h1>
             <nav>
                 <ul>
+                    <li><a href="projects.php">Projects</a></li>
+                    <li><a href="tasks.php">Tasks</a></li>
                     <li><a href="profile.php">Profile</a></li>
                     <li><a href="logout.php">Logout</a></li>
                 </ul>
             </nav>
         </header>
-        <main>
+        <main id="main-content" tabindex="-1">
             <section class="stats">
                 <h2>Your Statistics</h2>
                 <div class="stat-item">

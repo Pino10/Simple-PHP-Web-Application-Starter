@@ -1,0 +1,7 @@
+logs/*.log
+.idea/*
+vendor/
+.phpunit.result.cache
+logs/activity.log
+logs/activity.log
+logs/error.log

@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (isset($_POST['email'])) {
-        $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+        $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
         
         $stmt = $conn->prepare("SELECT id FROM users WHERE email = ? AND verified = 1");
         $stmt->bind_param("s", $email);
@@ -85,14 +85,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
-    <div class="container">
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
+    <main class="container" id="main-content" tabindex="-1">
         <h1>Reset Password</h1>
         <?php
-        if ($error) echo "<p class='error'>$error</p>";
-        if ($success) echo "<p class='success'>$success</p>";
+        if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>";
+        if ($success) echo "<p class='success' role='status' aria-live='polite'>" . htmlspecialchars($success) . "</p>";
 
         if (!isset($_GET['token'])) {
         ?>
@@ -100,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <div class="form-group">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required aria-required="true">
             </div>
             <button type="submit">Request Password Reset</button>
         </form>
@@ -112,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="hidden" name="token" value="<?php echo htmlspecialchars($_GET['token']); ?>">
             <div class="form-group">
                 <label for="new_password">New Password:</label>
-                <input type="password" id="new_password" name="new_password" required>
+                <input type="password" id="new_password" name="new_password" required aria-required="true">
             </div>
             <button type="submit">Reset Password</button>
         </form>
@@ -120,6 +121,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         ?>
         <p><a href="login.php">Back to Login</a></p>
-    </div>
+    </main>
 </body>
 </html>

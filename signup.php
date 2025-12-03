@@ -14,8 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         die("CSRF token validation failed");
     }
 
-    $fullname = filter_input(INPUT_POST, 'fullname', FILTER_SANITIZE_STRING);
-    $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+    $fullname = htmlspecialchars(trim($_POST['fullname'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $message .= APP_URL . "/verify.php?code=$verification_code&email=" . urlencode($email);
                 $headers = "From: noreply@" . $_SERVER['HTTP_HOST'];
 
-                if (mail($to, $subject, $message, $headers)) {
+                if (IsLocal || mail($to, $subject, $message, $headers)) {
                     $success = "Registration successful. Please check your email to verify your account.";
                 } else {
                     $error = "Registration successful, but failed to send verification email. Please contact support.";
@@ -71,36 +71,37 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
-    <div class="container">
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
+    <main class="container" id="main-content" tabindex="-1">
         <h1>Sign Up for <?php echo APP_NAME; ?></h1>
         <?php
-        if ($error) echo "<p class='error'>$error</p>";
-        if ($success) echo "<p class='success'>$success</p>";
+        if ($error) echo "<p class='error' role='alert' aria-live='assertive'>" . htmlspecialchars($error) . "</p>";
+        if ($success) echo "<p class='success' role='status' aria-live='polite'>" . htmlspecialchars($success) . "</p>";
         ?>
         <form method="POST" action="">
             <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
             <div class="form-group">
                 <label for="fullname">Full Name:</label>
-                <input type="text" id="fullname" name="fullname" required>
+                <input type="text" id="fullname" name="fullname" required aria-required="true">
             </div>
             <div class="form-group">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required aria-required="true">
             </div>
             <div class="form-group">
                 <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" required aria-required="true">
             </div>
             <div class="form-group">
                 <label for="confirm_password">Confirm Password:</label>
-                <input type="password" id="confirm_password" name="confirm_password" required>
+                <input type="password" id="confirm_password" name="confirm_password" required aria-required="true">
             </div>
             <button type="submit">Sign Up</button>
         </form>
         <p>Already have an account? <a href="login.php">Login</a></p>
-    </div>
+    </main>
 </body>
 </html>
