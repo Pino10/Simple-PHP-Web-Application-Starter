@@ -1,0 +1,9 @@
+2025-12-01 19:27:39 - Error [8192]: Constant FILTER_SANITIZE_STRING is deprecated in /var/www/html/signup.php on line 17
+2025-12-01 19:27:54 - Error [8192]: Constant FILTER_SANITIZE_STRING is deprecated in /var/www/html/signup.php on line 17
+2025-12-01 19:55:14 - Error [8192]: Constant FILTER_SANITIZE_STRING is deprecated in /var/www/html/signup.php on line 17
+2025-12-01 19:55:29 - Error [8192]: Constant FILTER_SANITIZE_STRING is deprecated in /var/www/html/signup.php on line 17
+2025-12-01 20:08:56 - Error [8192]: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /var/www/html/profile.php on line 79
+2025-12-01 20:08:57 - Error [8192]: htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /var/www/html/profile.php on line 83
+2025-12-01 23:45:15 - Error [2]: Undefined array key "csrf_token" in xdebug://debug-eval on line 1
+2025-12-01 23:45:53 - Error [2]: Undefined array key "csrf_token" in xdebug://debug-eval on line 1
+2025-12-01 23:46:00 - Error [2]: Undefined array key "csrf_token" in xdebug://debug-eval on line 1

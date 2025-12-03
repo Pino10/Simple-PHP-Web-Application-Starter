@@ -9,6 +9,8 @@ Welcome to the Simple PHP Web Application Starter! This project is designed to h
 - Password Reset Functionality
 - User Dashboard
 - Profile Management
+- Project CRUD screens
+- Task CRUD screens
 - Secure Session Handling
 - CSRF Protection
 - Basic Rate Limiting
@@ -16,7 +18,7 @@ Welcome to the Simple PHP Web Application Starter! This project is designed to h
 ## Prerequisites
 - PHP 7.4 or higher
 - MySQL 5.7 or higher
-- Apache or Nginx web server
+- Apache or Nginx web server, or Docker
 - Basic understanding of PHP and SQL
 
 ## Getting Started
@@ -26,7 +28,7 @@ Welcome to the Simple PHP Web Application Starter! This project is designed to h
 git clone https://github.com/yourusername/simple-php-web-app.git
 cd simple-php-web-app
 ```
-
+### If you're going to use a local database and web server
 ### 2. Database Setup
 1. Create a new MySQL database for your project.
 2. Import the `schema.sql` file into your database:
@@ -46,6 +48,24 @@ Configure your web server to serve the application from the project directory. M
 
 ### 5. Run the Application
 Open your web browser and navigate to the application URL (e.g., `http://localhost/simple-php-web-app`).
+
+
+### Or, if you're going to use Docker
+1. Run the full setup
+    ```
+    docker compose up -d --build`
+   ```
+2. Navigate to `http://localhost:8080` to see the application.
+
+3. To connect to MySQL
+   ```
+    docker exec -it simple-php-db bash
+    mysql -u simple_user -p
+    ```
+db password is simple_password
+
+
+
 
 ## Project Structure
 ```

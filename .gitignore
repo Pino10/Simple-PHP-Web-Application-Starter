@@ -1,0 +1,6 @@
+logs/*.log
+.idea/dataSources.xml
+.idea/modules.xml
+.idea/php.xml
+.idea/Simple-PHP-Web-Application-Starter.iml
+.idea/vcs.xml

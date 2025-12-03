@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (isset($_POST['email'])) {
-        $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+        $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
         
         $stmt = $conn->prepare("SELECT id FROM users WHERE email = ? AND verified = 1");
         $stmt->bind_param("s", $email);
@@ -85,10 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
-    <div class="container">
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
+    <div class="container" id="main-content">
         <h1>Reset Password</h1>
         <?php
         if ($error) echo "<p class='error'>$error</p>";

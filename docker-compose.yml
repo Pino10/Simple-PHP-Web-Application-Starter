@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: simple-php-web
+    ports:
+      - "8080:80"
+      - "9003:9003"
+    volumes:
+      - ./:/var/www/html
+    environment:
+       - XDEBUG_MODE=debug
+       - XDEBUG_CONFIG=client_host=host.docker.internal
+       - PHP_IDE_CONFIG=serverName=simple-php-web
+    depends_on:
+      - db
+
+
+  db:
+    image: mysql:8.0
+    container_name: simple-php-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: simple_app
+      MYSQL_USER: simple_user
+      MYSQL_PASSWORD: simple_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3307:3306"   # optional: expose MySQL to host if you want to inspect it
+    volumes:
+      - db_data:/var/lib/mysql
+      # Auto-load the schema on first run.
+      # If schema.sql lives in /db/schema.sql in this repo, change the left side accordingly.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  db_data:

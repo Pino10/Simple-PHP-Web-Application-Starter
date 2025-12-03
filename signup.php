@@ -14,8 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         die("CSRF token validation failed");
     }
 
-    $fullname = filter_input(INPUT_POST, 'fullname', FILTER_SANITIZE_STRING);
-    $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+    $fullname = htmlspecialchars(trim($_POST['fullname'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $message .= APP_URL . "/verify.php?code=$verification_code&email=" . urlencode($email);
                 $headers = "From: noreply@" . $_SERVER['HTTP_HOST'];
 
-                if (mail($to, $subject, $message, $headers)) {
+                if (IsLocal || mail($to, $subject, $message, $headers)) {
                     $success = "Registration successful. Please check your email to verify your account.";
                 } else {
                     $error = "Registration successful, but failed to send verification email. Please contact support.";
@@ -71,10 +71,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
-    <div class="container">
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
+    <div class="container" id="main-content">
         <h1>Sign Up for <?php echo APP_NAME; ?></h1>
         <?php
         if ($error) echo "<p class='error'>$error</p>";

@@ -1,0 +1,321 @@
+/* Accessibility Utilities */
+
+/* Screen reader only content */
+.sr-only,
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Screen reader only but focusable */
+.sr-only-focusable:not(:focus),
+.visually-hidden-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.sr-only-focusable:focus,
+.visually-hidden-focusable:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* Focus visible improvements */
+*:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+/* Enhanced keyboard focus for interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+}
+
+/* Remove focus for mouse users (if focus-visible is supported) */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* High contrast mode improvements */
+@media (prefers-contrast: high) {
+    * {
+        border-width: 2px !important;
+    }
+
+    button,
+    .btn,
+    a {
+        text-decoration: underline;
+    }
+
+    .theme-btn.active {
+        outline: 3px solid var(--border-focus);
+        outline-offset: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .theme-switcher,
+    button,
+    .btn,
+    a,
+    .project-card,
+    .task-card,
+    .stat-item {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* Ensure sufficient touch targets (44x44px minimum) */
+@media (pointer: coarse) {
+    button,
+    .btn,
+    a,
+    input[type="checkbox"],
+    input[type="radio"],
+    .theme-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 12px;
+    }
+}
+
+/* Ensure text remains readable */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Ensure links are distinguishable */
+a {
+    text-underline-offset: 2px;
+}
+
+/* Form validation states for screen readers */
+input[aria-invalid="true"] + .error-message,
+select[aria-invalid="true"] + .error-message,
+textarea[aria-invalid="true"] + .error-message {
+    display: block;
+    color: var(--error-color);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Live region for dynamic content announcements */
+[aria-live] {
+    position: relative;
+}
+
+/* Ensure sufficient color contrast in dark mode */
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="light"],
+:root {
+    color-scheme: light;
+}
+
+/* Custom focus styles for specific components */
+.project-card:focus-within,
+.task-card:focus-within {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+    box-shadow: var(--shadow-lg), 0 0 0 4px var(--primary-light);
+}
+
+/* Keyboard navigation indicators */
+.theme-btn:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+    box-shadow: var(--focus-ring);
+}
+
+/* Skip navigation improvements */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--primary-color);
+    color: var(--text-inverse);
+    padding: 12px 24px;
+    text-decoration: none;
+    z-index: 9999;
+    border-radius: 0 0 var(--radius-md) 0;
+    font-weight: 600;
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 0;
+    outline: 2px solid var(--text-inverse);
+    outline-offset: -4px;
+}
+
+/* Ensure form labels are associated */
+label[for] {
+    cursor: pointer;
+}
+
+/* Better disabled state visibility */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+[data-theme="high-contrast"] button:disabled,
+[data-theme="high-contrast"] input:disabled,
+[data-theme="high-contrast"] select:disabled,
+[data-theme="high-contrast"] textarea:disabled {
+    opacity: 1;
+    background: #cccccc !important;
+    color: #666666 !important;
+    border-color: #999999 !important;
+}
+
+/* Ensure error messages are visible and accessible */
+.error,
+.success,
+.warning,
+.info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.error::before {
+    content: "⚠️";
+    flex-shrink: 0;
+}
+
+.success::before {
+    content: "✓";
+    flex-shrink: 0;
+}
+
+.warning::before {
+    content: "⚠";
+    flex-shrink: 0;
+}
+
+.info::before {
+    content: "ℹ";
+    flex-shrink: 0;
+}
+
+/* Ensure adequate spacing for readability */
+p,
+li,
+dd {
+    max-width: 70ch;
+}
+
+/* Improve readability in high contrast mode */
+[data-theme="high-contrast"] {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+[data-theme="high-contrast"] h1,
+[data-theme="high-contrast"] h2,
+[data-theme="high-contrast"] h3 {
+    font-weight: 700;
+}
+
+/* Loading state accessibility */
+[aria-busy="true"] {
+    cursor: wait;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Better table accessibility (if tables are added in the future) */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Ensure modals are accessible */
+[role="dialog"] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+[role="dialog"][aria-hidden="true"] {
+    display: none;
+}
+
+/* Backdrop for modals */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-overlay);
+    z-index: 9998;
+}
+
+/* Ensure tooltips are accessible */
+[role="tooltip"] {
+    position: absolute;
+    z-index: 9999;
+    padding: 8px 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: 14px;
+    max-width: 300px;
+}

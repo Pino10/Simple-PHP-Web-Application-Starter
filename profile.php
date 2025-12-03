@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         die("CSRF token validation failed");
     }
 
-    $fullname = filter_input(INPUT_POST, 'fullname', FILTER_SANITIZE_STRING);
-    $phone = filter_input(INPUT_POST, 'phone', FILTER_SANITIZE_STRING);
-    $bio = filter_input(INPUT_POST, 'bio', FILTER_SANITIZE_STRING);
+    $fullname = htmlspecialchars(trim($_POST['fullname'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $phone = htmlspecialchars(trim($_POST['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $bio = htmlspecialchars(trim($_POST['bio'] ?? ''), ENT_QUOTES, 'UTF-8');
 
     if (empty($fullname)) {
         $error = "Full name cannot be empty.";
@@ -55,10 +55,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Profile - <?php echo APP_NAME; ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <?php include __DIR__ . '/includes/theme_head.php'; ?>
 </head>
 <body>
-    <div class="container">
+    <?php include __DIR__ . '/includes/skip_link.php'; ?>
+    <div class="container" id="main-content">
         <h1>Your Profile</h1>
         <?php
         if ($error) echo "<p class='error'>$error</p>";
@@ -76,11 +77,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
             <div class="form-group">
                 <label for="phone">Phone:</label>
-                <input type="tel" id="phone" name="phone" value="<?php echo htmlspecialchars($user['phone']); ?>">
+                <input type="tel" id="phone" name="phone" value="<?php echo htmlspecialchars($user['phone'] ?? ''); ?>">
             </div>
             <div class="form-group">
                 <label for="bio">Bio:</label>
-                <textarea id="bio" name="bio"><?php echo htmlspecialchars($user['bio']); ?></textarea>
+                <textarea id="bio" name="bio"><?php echo htmlspecialchars($user['bio'] ?? ''); ?></textarea>
             </div>
             <button type="submit">Update Profile</button>
         </form>
